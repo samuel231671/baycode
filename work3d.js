@@ -47,6 +47,8 @@ const FRAGMENT = /* glsl */ `
     float mask = 1.0 - smoothstep(-aa, aa, d);
     vec4 c = texture2D(uMap, vUv);
     c.rgb *= mix(0.8, 1.0, vShade);          // subtle curvature shading
+    float edge = smoothstep(-2.5 * aa, -1.5 * aa, d);  // hairline so white covers keep their shape
+    c.rgb *= 1.0 - 0.16 * edge;
     gl_FragColor = vec4(c.rgb, mask * uOpacity);
     if (gl_FragColor.a < 0.003) discard;
   }`;

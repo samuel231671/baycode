@@ -94,6 +94,7 @@ const ES = {
   "work.hint": "Desliza o arrastra para explorar",
   "work.jr.alt": "Página de inicio de JR Embalajes con la foto de una bodega y un botón para cotizar",
   "work.jr.type": "Diseño web · 3D",
+  "work.baycalls.type": "Agentes de voz con IA",
   "work.next.type": "Tu proyecto",
   "work.next.title": "Podría ser el siguiente",
   "process.eyebrow": "Cómo trabajo",
