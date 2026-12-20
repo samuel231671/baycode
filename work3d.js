@@ -278,7 +278,9 @@ async function init() {
 
   // ---- One animation loop; stops when the section is offscreen or the tab is hidden
   let running = false, raf = 0, last = 0, time = 0, frameCount = 0;
-  const wrapRel = (x) => ((((x + N / 2) % N) + N) % N) - N / 2;
+  // with fewer than 3 cards a loop would hide the neighbour, so they sit in a plain row
+  const loops = N > 2;
+  const wrapRel = (x) => (loops ? ((((x + N / 2) % N) + N) % N) - N / 2 : x);
 
   function frame(now) {
     raf = 0;
@@ -309,7 +311,7 @@ async function init() {
       m.rotation.set(rel * -0.01 + lean, Math.atan2(trackDepth * Math.sin(theta), trackRadius * Math.cos(theta)), 0);
       m.scale.setScalar(cardScale);
       // fade a card as it wraps from one end of the loop to the other
-      c.material.uniforms.uOpacity.value = clamp((N / 2 - Math.abs(rel)) / 0.35, 0, 1);
+      c.material.uniforms.uOpacity.value = loops ? clamp((N / 2 - Math.abs(rel)) / 0.35, 0, 1) : 1;
       c.material.uniforms.uBend.value = bend;
       c.material.uniforms.uTime.value = time;
     });
