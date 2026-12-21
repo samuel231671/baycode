@@ -7,7 +7,8 @@
 !/assets
 /assets/*
 !/assets/favicon.png
-!/assets/hero-sunset.webp
+!/assets/apple-touch-icon.png
+!/assets/og-image.jpg
 !/assets/flow-*.webp
 !/assets/jr-embalajes.mp4
 !/assets/jr-embalajes-poster.jpg

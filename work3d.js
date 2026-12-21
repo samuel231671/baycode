@@ -48,7 +48,7 @@ const FRAGMENT = /* glsl */ `
     vec4 c = texture2D(uMap, vUv);
     c.rgb *= mix(0.8, 1.0, vShade);          // subtle curvature shading
     float edge = smoothstep(-2.5 * aa, -1.5 * aa, d);  // hairline so white covers keep their shape
-    c.rgb *= 1.0 - 0.16 * edge;
+    c.rgb = mix(c.rgb, vec3(0.33, 0.38, 0.35), 0.45 * edge);
     gl_FragColor = vec4(c.rgb, mask * uOpacity);
     if (gl_FragColor.a < 0.003) discard;
   }`;
@@ -108,7 +108,7 @@ async function init() {
     const img = new Image(); img.decoding = "async";
     img.onload = () => res(img); img.onerror = () => res(null); img.src = src;
   });
-  try { await Promise.all([document.fonts.load('400 80px "Instrument Serif"'), document.fonts.load("700 24px Manrope")]); } catch { /* use fallbacks */ }
+  try { await Promise.all([document.fonts.load('800 80px "Inter Tight"'), document.fonts.load('600 24px "JetBrains Mono"')]); } catch { /* use fallbacks */ }
 
   const cards = await Promise.all(items.map(async (it) => {
     const cv = document.createElement("canvas");
@@ -139,7 +139,7 @@ async function init() {
     ctx.clearRect(0, 0, W, H);
     if (c.it.cta || !frame) {
       const g = ctx.createRadialGradient(W * 0.7, H * 0.3, 0, W * 0.7, H * 0.3, W * 0.75);
-      g.addColorStop(0, "#2a2a3a"); g.addColorStop(1, "#111111");
+      g.addColorStop(0, "#143c25"); g.addColorStop(1, "#0d130f");
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     } else {
       const fw = frame.videoWidth || frame.naturalWidth, fh = frame.videoHeight || frame.naturalHeight;
@@ -147,17 +147,19 @@ async function init() {
       ctx.drawImage(frame, (W - fw * s) / 2, 0, fw * s, fh * s);
     }
     const grad = ctx.createLinearGradient(0, H * 0.45, 0, H);
-    grad.addColorStop(0, "rgba(0,0,0,0)"); grad.addColorStop(1, "rgba(0,0,0,0.85)");
+    grad.addColorStop(0, "rgba(10,15,12,0)"); grad.addColorStop(1, "rgba(10,15,12,0.9)");
     ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
     const { type, title } = textOf(c.it);
-    ctx.fillStyle = "rgba(255,255,255,0.78)";
-    ctx.font = "700 24px Manrope, 'Helvetica Neue', Arial, sans-serif";
-    if ("letterSpacing" in ctx) ctx.letterSpacing = "3px";
-    ctx.fillText(type.toUpperCase(), 60, H - 150);
+    ctx.fillStyle = "#3df08a";
+    ctx.font = "600 26px 'JetBrains Mono', ui-monospace, monospace";
+    if ("letterSpacing" in ctx) ctx.letterSpacing = "1px";
+    ctx.fillText("// " + type.toLowerCase(), 60, H - 150);
     if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "400 104px 'Instrument Serif', Georgia, serif";
-    ctx.fillText(title, 56, H - 56);
+    ctx.fillStyle = "#f2f2f2";
+    ctx.font = "800 96px 'Inter Tight', 'Helvetica Neue', Arial, sans-serif";
+    if ("letterSpacing" in ctx) ctx.letterSpacing = "-3px";
+    ctx.fillText(title, 54, H - 60);
+    if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
     c.tex.needsUpdate = true;
   }
   const redrawAll = () => cards.forEach((c) => drawCover(c, c.video?.readyState >= 2 ? c.video : c.poster));
