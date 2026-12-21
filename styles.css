@@ -839,3 +839,11 @@ main:focus, section:focus { outline: none; }
   .book[open] { animation-name: book-up; }
   @keyframes book-up { from { transform: translateY(100%); } }
 }
+
+/* header: keep labels on one line ("Agendar una llamada" is long) */
+.nav a, .pill--header { white-space: nowrap; }
+@media (max-width: 64rem) {
+  .header__inner { gap: 1.1rem; }
+  .nav { gap: 1rem; font-size: 0.8rem; }
+  .pill--header { padding-inline: 0.9rem; font-size: 0.8rem; }
+}

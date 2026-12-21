@@ -417,6 +417,7 @@ async function doCancel() {
 function open(e) {
   e?.preventDefault();
   opener = e?.currentTarget || null;
+  document.querySelector(".mobile-menu[open]")?.removeAttribute("open"); // close the phone menu behind it
   if (!S.booking) restore();
   if (S.booking?.status === "cancelled") { S.booking = null; S.step = "pick"; save(); }
   render();
