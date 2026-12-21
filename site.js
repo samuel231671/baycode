@@ -121,7 +121,7 @@ const ES = {
   "footer.top": "Volver arriba",
 };
 const META_ES = {
-  title: "Baycode — Diseño UX/UI en Costa Rica | Diseño web y de apps",
+  title: "Baycode | Diseño web y UX/UI en Costa Rica",
   description: "Baycode diseña sitios web, aplicaciones web e identidades de marca para startups y negocios desde Costa Rica.",
 };
 

@@ -1,6 +1,8 @@
 # Publish only the live site. Everything else (old/, .claude/, unused images) stays local.
 /*
 !/index.html
+!/robots.txt
+!/sitemap.xml
 !/styles.css
 !/site.js
 !/work3d.js
