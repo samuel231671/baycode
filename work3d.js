@@ -71,6 +71,8 @@ async function init() {
 
   const visit = stage.querySelector(".work__visit");
   const visitLabel = visit.querySelector("span");
+  const BAICALLS_LOGO = '<span class="bai-logo" aria-hidden="true">b<b>AI</b>calls'
+    + '<svg viewBox="0 0 22 30"><path d="M2 12v8M8 5v19M14 9v13M20 2v26"/></svg></span>';
   const count = work.querySelector(".work__count");
   const bar = work.querySelector(".work__bar span");
   const N = cardsDom.length;
@@ -255,7 +257,17 @@ async function init() {
     visit.setAttribute("href", c.it.href);
     if (c.it.external) { visit.setAttribute("target", "_blank"); visit.setAttribute("rel", "noopener"); }
     else { visit.removeAttribute("target"); visit.removeAttribute("rel"); }
-    visitLabel.textContent = c.it.cta ? (isEs() ? "Hablemos" : "Let's talk") : `${isEs() ? "Ver" : "Visit"} ${title}`;
+    const label = c.it.cta ? (isEs() ? "Hablemos" : "Let's talk") : `${isEs() ? "Ver" : "Visit"} ${title}`;
+    // bAIcalls gets its own logo in the button
+    const logo = /baicalls\.vercel\.app/.test(c.it.href || "");
+    visit.classList.toggle("work__visit--logo", logo);
+    if (logo) {
+      visit.setAttribute("aria-label", `${isEs() ? "Ver" : "Visit"} bAIcalls`);
+      visitLabel.innerHTML = BAICALLS_LOGO;
+    } else {
+      visit.removeAttribute("aria-label");
+      visitLabel.textContent = label;
+    }
     canvas.setAttribute("aria-label", `${i + 1} / ${N}: ${title} — ${type}. ${isEs()
       ? "Usa las flechas para cambiar de proyecto o arrastra."
       : "Use the arrow keys or drag to change project."}`);

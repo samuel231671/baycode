@@ -847,3 +847,13 @@ main:focus, section:focus { outline: none; }
   .nav { gap: 1rem; font-size: 0.8rem; }
   .pill--header { padding-inline: 0.9rem; font-size: 0.8rem; }
 }
+
+/* Reel button for bAIcalls: its logo instead of "Visit Baycalls" */
+.bai-logo {
+  display: inline-flex; align-items: center; gap: 0;
+  font-size: 1.35rem; font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: #fff;
+}
+.bai-logo b { font-weight: 800; color: var(--green); }
+.bai-logo svg { width: 0.62em; height: 0.85em; margin-left: 0.22em; fill: none; stroke: var(--green); stroke-width: 3.2; stroke-linecap: round; }
+.work__visit--logo { padding-inline: 1.5rem 1.4rem; }
+.work__visit--logo:hover .bai-logo { color: var(--fg); }
