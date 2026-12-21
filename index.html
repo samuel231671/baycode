@@ -27,6 +27,7 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="site.js" defer></script>
   <script type="module" src="work3d.js"></script>
+  <script src="booking.js" defer></script>
 </head>
 <body id="top">
   <div class="loader" aria-hidden="true">
@@ -250,7 +251,7 @@
         <p data-reveal data-i18n="cta.text">Available for freelance projects, product design collaboration and UX consulting.</p>
         <div class="cta__actions" data-reveal>
           <a class="pill pill--glass-dark" href="https://wa.me/50686259751?text=Hola%2C%20Baycode.%20Me%20gustar%C3%ADa%20pedir%20una%20cotizaci%C3%B3n%20para%20un%20proyecto%20de%20dise%C3%B1o." target="_blank" rel="noopener"><span data-i18n="cta.quote">Request a quote</span></a>
-          <a class="pill pill--glass" href="https://wa.me/50686259751?text=Hola%2C%20Baycode.%20Me%20gustar%C3%ADa%20coordinar%20una%20llamada%20para%20conversar%20sobre%20mi%20proyecto.%20%C2%BFQu%C3%A9%20horarios%20ten%C3%A9s%20disponibles%3F" target="_blank" rel="noopener"><span data-i18n="cta.call">Schedule a call</span></a>
+          <a class="pill pill--glass" href="https://cal.com/baycode/demo-baycode" data-book aria-haspopup="dialog"><span data-i18n="cta.call">Schedule a call</span></a>
         </div>
         <p class="cta__contact" data-reveal>
           <a href="https://wa.me/50686259751" target="_blank" rel="noopener">+506 8625 9751</a>
@@ -268,5 +269,9 @@
       <a class="footer__top" href="#top"><span data-i18n="footer.top">Back to top</span> <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
+  <dialog class="book" data-book-dialog aria-labelledby="book-title">
+    <button type="button" class="book__close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="book__panel" data-lenis-prevent></div>
+  </dialog>
 </body>
 </html>

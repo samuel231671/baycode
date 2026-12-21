@@ -150,6 +150,7 @@ function applyLang(next) {
   splitQuote();   // the quote and marquees are built from the text,
   fillMarquees(); // so rebuild them in the new language
   try { localStorage.setItem("lang", next); } catch { /* storage blocked: fine */ }
+  document.dispatchEvent(new CustomEvent("langchange")); // the booking dialog redraws itself
 }
 
 /* ---------- Quote: words light up while scrolling ---------- */
