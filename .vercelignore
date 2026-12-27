@@ -5,14 +5,15 @@
 !/sitemap.xml
 !/styles.css
 !/site.js
-!/work3d.js
+!/scene.js
+!/es.js
 !/booking.js
+!/booking.css
 !/assets
 /assets/*
 !/assets/favicon.png
 !/assets/apple-touch-icon.png
 !/assets/og-image.jpg
-!/assets/flow-*.webp
 !/assets/jr-embalajes.mp4
 !/assets/jr-embalajes-poster.jpg
 !/assets/baycalls.mp4

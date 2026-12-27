@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,6 +25,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..800&amp;family=JetBrains+Mono:wght@400..700&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="booking.css">
+  <link rel="modulepreload" href="es.js">
+  <link rel="modulepreload" href="scene.js">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -68,256 +71,162 @@
     ]
   }
   </script>
-  <script>
-    document.documentElement.classList.replace("no-js", "js");
-    setTimeout(() => document.documentElement.classList.add("is-loaded"), 4000);
-  </script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="site.js" defer></script>
-  <script type="module" src="work3d.js"></script>
+  <script type="module" src="site.js"></script>
   <script src="booking.js" defer></script>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body id="top">
-  <div class="loader" aria-hidden="true">
-    <span class="loader__word"><span class="wm-path" aria-hidden="true">~/</span>baycode<span class="wm-cursor" aria-hidden="true"></span></span>
-    <span class="loader__count">0</span>
-  </div>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
-  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
-
-  <header class="header">
-    <div class="frame header__inner">
-      <a class="wordmark" href="#top" aria-label="Baycode home"><span class="wm-path" aria-hidden="true">~/</span>baycode<span class="wm-cursor" aria-hidden="true"></span></a>
-      <nav class="nav" aria-label="Main navigation">
+  <header class="top">
+    <a class="mark" href="#top" aria-label="Baycode home"><span aria-hidden="true">~/</span>baycode<i aria-hidden="true"></i></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#about" data-i18n="nav.about">About me</a>
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#process" data-i18n="nav.process">Process</a>
+      <a href="https://baicalls.vercel.app/">Baycalls</a>
+    </nav>
+    <button class="lang" type="button" data-lang-toggle><span data-lang="en">EN</span><span data-lang="es">ES</span></button>
+    <a class="btn btn--line top__call" href="https://cal.com/baycode/demo-baycode" data-book aria-haspopup="dialog" data-i18n="cta.call">Schedule a call</a>
+    <details class="menu mobile-menu">
+      <summary data-i18n="menu">Menu</summary>
+      <nav aria-label="Mobile">
         <a href="#about" data-i18n="nav.about">About me</a>
         <a href="#services" data-i18n="nav.services">Services</a>
         <a href="#work" data-i18n="nav.work">Work</a>
         <a href="#process" data-i18n="nav.process">Process</a>
         <a href="https://baicalls.vercel.app/">Baycalls</a>
+        <a href="https://cal.com/baycode/demo-baycode" data-book aria-haspopup="dialog" data-i18n="cta.call">Schedule a call</a>
       </nav>
-      <button class="lang" type="button" data-lang-toggle aria-label="Ver en español">
-        <span data-lang="en">EN</span><i aria-hidden="true">/</i><span data-lang="es">ES</span>
-      </button>
-      <a class="pill pill--header" href="https://cal.com/baycode/demo-baycode" data-book aria-haspopup="dialog"><span data-i18n="cta.call">Schedule a call</span></a>
-      <details class="mobile-menu">
-        <summary><span data-i18n="menu">Menu</span> <span class="menu-icon" aria-hidden="true"></span></summary>
-        <nav aria-label="Mobile navigation">
-          <a href="#about" data-i18n="nav.about">About me</a>
-          <a href="#services" data-i18n="nav.services">Services</a>
-          <a href="#work" data-i18n="nav.work">Work</a>
-          <a href="#process" data-i18n="nav.process">Process</a>
-          <a href="https://baicalls.vercel.app/">Baycalls</a>
-          <a href="https://cal.com/baycode/demo-baycode" data-book aria-haspopup="dialog" data-i18n="cta.call">Schedule a call</a>
-        </nav>
-      </details>
-    </div>
+    </details>
   </header>
 
-  <main id="main" tabindex="-1">
+  <!-- One 3D scene for the whole page: the five blocks of the logo's cursor bar rebuild themselves per section (scene.js) -->
+  <canvas class="gl" aria-hidden="true"></canvas>
+
+  <main id="main">
     <!-- HERO -->
-    <section class="hero" aria-labelledby="hero-title">
-      <span class="hero__grid" aria-hidden="true"></span>
-      <div class="hero__light" aria-hidden="true">
-        <div class="hero__light-x">
-          <div class="hero__light-y">
-            <span class="hero__shade"></span>
-            <span class="hero__glow"></span>
+    <section class="scene hero" id="top" data-scene="hero" data-tone="dark" aria-labelledby="h-hero">
+      <div class="bg"></div>
+      <div class="stage hero__back" data-fade><p class="big" aria-hidden="true"><span class="up"><span data-fit data-i18n="hero.l1">Digital by design</span></span></p></div>
+      <div class="stage hero__front" data-fade>
+        <h1 id="h-hero" class="sr"><span data-i18n="hero.l1">Digital by design</span>, <span data-i18n="hero.b">Human by nature</span></h1>
+        <div class="hero__mid">
+          <p class="hero__lead" data-i18n="hero.lead">Websites, web apps and brand identities that combine clean UI, strong UX strategy and conversion-focused thinking.</p>
+          <div class="slot"><svg class="flat" viewBox="304 328 527 465" aria-hidden="true"><path fill="#f2f2f2" fill-rule="evenodd" d="M304 707V328h77v77l-1 71c7-36 32-60 75-60 57 0 95 42 95 111v73c0 70-38 112-94 112-44 0-69-22-76-59l-1 54ZM382 530v69c0 29 16 46 45 46s45-17 45-46v-69c0-30-16-46-45-46s-45 16-45 46Z"/><path fill="#3df08a" d="M581 720h250v73H581z"/></svg></div>
+          <div class="hero__cta">
+            <a class="btn btn--green" href="https://cal.com/baycode/demo-baycode" data-book aria-haspopup="dialog" data-i18n="cta.call">Schedule a call</a>
+            <a class="link" href="#work" data-i18n="nav.work">Work</a>
           </div>
         </div>
-      </div>
-      <div class="frame hero__content">
-        <p class="hero__tag" data-reveal><span aria-hidden="true">~/</span><span data-i18n="hero.tag">Creative UX/UI Designer</span></p>
-        <h1 id="hero-title" class="hero__title">
-          <span class="line"><span data-i18n="hero.l1">Digital by design</span></span>
-          <span class="line"><span data-i18n="hero.l2">Human by</span></span>
-          <span class="line"><span data-i18n="hero.l3">nature</span><span class="cursor" aria-hidden="true"></span></span>
-        </h1>
-        <p class="hero__lead" data-reveal data-i18n="hero.lead">Websites, web apps and brand identities that combine clean UI, strong UX strategy and conversion-focused thinking.</p>
-        <ul class="hero__cmds" data-reveal role="list">
-          <li><span aria-hidden="true">$</span> <span data-i18n="hero.c1">build websites</span></li>
-          <li><span aria-hidden="true">$</span> <span data-i18n="hero.c2">build web apps</span></li>
-          <li><span aria-hidden="true">$</span> <span data-i18n="hero.c3">build brand identities</span></li>
-        </ul>
-      </div>
-      <div class="frame hero__foot">
-        <a class="scroll-cue" href="#about"><span class="scroll-cue__dot" aria-hidden="true"></span> <span data-i18n="hero.scroll">Scroll to explore</span></a>
-        <p class="hero__location"><span aria-hidden="true"></span> <span data-i18n="based">Based in Costa Rica</span></p>
+        <p class="big big--b" aria-hidden="true"><span class="up"><span data-fit data-i18n="hero.b">Human by nature</span></span></p>
       </div>
     </section>
 
     <!-- ABOUT -->
-    <section class="about section" id="about" aria-labelledby="about-title" tabindex="-1">
-      <div class="frame about__layout">
-        <div class="about__copy" data-reveal>
-          <p class="eyebrow" data-i18n="nav.about">About me</p>
-          <h2 id="about-title"><span data-i18n="about.title">Hi! I'm a UX/UI Designer</span> <small data-i18n="based">Based in Costa Rica</small></h2>
-          <p data-i18n="about.text">I specialize in website design, web applications, brand identity systems and user-centered digital experiences. I mix UX strategy, interface design and front-end development, so what we design is exactly what ships.</p>
+    <section class="scene" id="about" data-scene="about" data-steps="2" data-tone="dark" aria-labelledby="h-about">
+      <div class="bg bg--2"></div>
+      <div class="stage split split--flip" data-fade>
+        <div class="slot"></div>
+        <div class="copy swap">
+          <div data-step>
+            <h2 id="h-about" class="h2" data-split data-i18n="about.title">Hi! I'm a UX/UI Designer</h2>
+            <p class="body" data-i18n="about.text">I specialize in website design, web applications, brand identity systems and user-centered digital experiences. I mix UX strategy, interface design and front-end development, so what we design is exactly what ships.</p>
+          </div>
+          <figure data-step>
+            <blockquote class="h2 h2--quote" data-split data-i18n="quote.text">“I will create something meaningful and bring out its identity in the most distinctive way.”</blockquote>
+            <figcaption class="body"><b>Samuel O.</b><br><span data-i18n="quote.role">Founder of baycode (UX/UI Designer)</span></figcaption>
+          </figure>
         </div>
-        <div class="badge" data-reveal aria-hidden="true">
-          <svg class="badge__ring" viewBox="0 0 300 300">
-            <defs>
-              <path id="ring-path" d="M150,150 m-118,0 a118,118 0 1,1 236,0 a118,118 0 1,1 -236,0"/>
-            </defs>
-            <text><textPath href="#ring-path" textLength="735" data-i18n="about.ring">Hi! I'm a UX/UI Designer · Based in Costa Rica ·</textPath></text>
-          </svg>
-          <span class="badge__mark">b<span class="badge__bar"></span></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- QUOTE -->
-    <section class="quote" aria-label="Philosophy">
-      <div class="frame quote__inner">
-        <blockquote>
-          <p class="quote__text" data-words data-i18n="quote.text">“I will create something meaningful and bring out its identity in the most distinctive way.”</p>
-          <footer class="quote__by">
-            <strong>Samuel O.</strong>
-            <span data-i18n="quote.role">Founder of baycode (UX/UI Designer)</span>
-          </footer>
-        </blockquote>
       </div>
     </section>
 
     <!-- SERVICES -->
-    <section class="services" id="services" aria-labelledby="services-title" tabindex="-1">
-      <div class="frame services__head" data-reveal>
-        <div>
-          <p class="eyebrow" data-i18n="services.eyebrow">UX/UI design services</p>
-          <h2 id="services-title" data-i18n="services.title">Crafted with intent</h2>
-        </div>
-        <p data-i18n="services.text">A one-person studio that moves from research to launch. Strategy, interface and code under the same roof.</p>
-      </div>
-      <ul class="flow" role="list">
-        <li class="flow__item" data-img="assets/flow-sketch.webp"><span class="flow__label" data-i18n="svc.1">UX/UI Design</span><div class="flow__marquee" aria-hidden="true"><div class="flow__track"></div></div></li>
-        <li class="flow__item" data-img="assets/flow-website.webp"><span class="flow__label" data-i18n="svc.2">Website Design</span><div class="flow__marquee" aria-hidden="true"><div class="flow__track"></div></div></li>
-        <li class="flow__item" data-img="assets/flow-webapp.webp"><span class="flow__label" data-i18n="svc.3">Web Applications</span><div class="flow__marquee" aria-hidden="true"><div class="flow__track"></div></div></li>
-        <li class="flow__item" data-img="assets/flow-brand.webp"><span class="flow__label" data-i18n="svc.4">Brand Identity</span><div class="flow__marquee" aria-hidden="true"><div class="flow__track"></div></div></li>
-        <li class="flow__item" data-img="assets/flow-frontend.webp"><span class="flow__label" data-i18n="svc.5">Front-end Development</span><div class="flow__marquee" aria-hidden="true"><div class="flow__track"></div></div></li>
-      </ul>
-    </section>
-
-    <!-- WORK (horizontal gallery) -->
-    <section class="work" id="work" aria-labelledby="work-title" tabindex="-1">
-      <div class="work__sticky">
-        <div class="frame work__head">
-          <div>
-            <p class="eyebrow" data-i18n="work.eyebrow">My projects / showcase</p>
-            <h2 id="work-title" data-i18n="work.title">Selected work</h2>
-          </div>
-          <a class="work__all pill pill--glass" href="#contact"><span data-i18n="work.start">Start a project</span></a>
-        </div>
-        <div class="frame work__progress" aria-hidden="true">
-          <span class="work__count">01</span>
-          <span class="work__bar"><span></span></span>
-          <span>03</span>
-        </div>
-        <div class="work__viewport">
-          <ul class="work__track" role="list">
-            <li class="card">
-              <a href="https://jr-embalajes.vercel.app/" target="_blank" rel="noopener">
-                <video class="card__video" src="assets/jr-embalajes.mp4" poster="assets/jr-embalajes-poster.jpg" width="1024" height="688" muted loop playsinline preload="none" aria-hidden="true"></video>
-                <div class="card__info">
-                  <span class="card__type" data-i18n="work.jr.type">Website design · 3D</span>
-                  <h3>JR Embalajes</h3>
-                </div>
-                <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-              </a>
-            </li>
-            <li class="card">
-              <a href="https://baicalls.vercel.app/" target="_blank" rel="noopener">
-                <video class="card__video" src="assets/baycalls.mp4" poster="assets/baycalls-poster.jpg" width="1024" height="688" muted loop playsinline preload="none" aria-hidden="true"></video>
-                <div class="card__info">
-                  <span class="card__type" data-i18n="work.baycalls.type">AI voice agents</span>
-                  <h3>Baycalls</h3>
-                </div>
-                <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-              </a>
-            </li>
-            <li class="card card--cta">
-              <a href="#contact">
-                <div class="card__info">
-                  <span class="card__type" data-i18n="work.next.type">Your project</span>
-                  <h3 data-i18n="work.next.title">Could be next</h3>
-                </div>
-                <span class="card__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-              </a>
-            </li>
+    <section class="scene scene--green" id="services" data-scene="services" data-steps="5" data-tone="light" aria-labelledby="h-services">
+      <div class="bg bg--green"></div>
+      <div class="stage split" data-fade>
+        <div class="copy">
+          <h2 id="h-services" class="h3" data-i18n="services.title">Crafted with intent</h2>
+          <p class="body services__text" data-i18n="services.text">A one-person studio that moves from research to launch. Strategy, interface and code under the same roof.</p>
+          <ul class="names">
+            <li data-step><button type="button" data-i18n="svc.1">UX/UI Design</button></li>
+            <li data-step><button type="button" data-i18n="svc.2">Website Design</button></li>
+            <li data-step><button type="button" data-i18n="svc.3">Web Applications</button></li>
+            <li data-step><button type="button" data-i18n="svc.4">Brand Identity</button></li>
+            <li data-step><button type="button" data-i18n="svc.5">Front-end Development</button></li>
           </ul>
         </div>
-        <!-- 3D reel (work3d.js). Hidden unless WebGL works; the list above is the fallback. -->
-        <div class="work__stage3d">
-          <canvas class="work__canvas" tabindex="0" role="img" aria-label="Selected work"></canvas>
-          <div class="work__ui">
-            <a class="work__visit pill pill--glass" href="#contact"><span>Let's talk</span></a>
-            <p class="work__hint" data-i18n="work.hint">Scroll or drag to explore</p>
+        <div class="slot"></div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="scene" id="work" data-scene="work" data-steps="3" data-tone="dark" aria-labelledby="h-work">
+      <div class="bg"></div>
+      <div class="stage split split--wide split--flip" data-fade>
+        <div class="slot"></div>
+        <div class="copy">
+          <h2 id="h-work" class="h3" data-i18n="work.title">Selected work</h2>
+          <div class="swap">
+            <article data-step>
+              <img class="flat" src="assets/jr-embalajes-poster.jpg" alt="" loading="lazy" width="1024" height="688">
+              <h3 class="h2" data-split>JR Embalajes</h3>
+              <p class="body" data-i18n="work.jr.type">Website design · 3D</p>
+              <a class="btn btn--line" href="https://jr-embalajes.vercel.app/" target="_blank" rel="noopener" data-i18n="work.visit">Visit the site</a>
+            </article>
+            <article data-step>
+              <img class="flat" src="assets/baycalls-poster.jpg" alt="" loading="lazy" width="1024" height="688">
+              <h3 class="h2" data-split>Baycalls</h3>
+              <p class="body" data-i18n="work.baycalls.type">AI voice agents</p>
+              <a class="btn btn--line" href="https://baicalls.vercel.app/" target="_blank" rel="noopener" data-i18n="work.visit">Visit the site</a>
+            </article>
+            <article data-step>
+              <h3 class="h2" data-split data-i18n="work.next.title">Could be next</h3>
+              <p class="body" data-i18n="work.next.text">Tell me what you want to build and we'll put it on this screen.</p>
+              <a class="btn btn--green" href="https://cal.com/baycode/demo-baycode" data-book aria-haspopup="dialog" data-i18n="work.start">Start a project</a>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
     <!-- PROCESS -->
-    <section class="process section" id="process" aria-labelledby="process-title" tabindex="-1">
-      <div class="frame">
-        <div class="process__head" data-reveal>
-          <p class="eyebrow" data-i18n="process.eyebrow">How I work</p>
-          <h2 id="process-title" data-i18n="process.title">From idea to launch</h2>
+    <section class="scene scene--paper" id="process" data-scene="process" data-steps="5" data-tone="light" aria-labelledby="h-process">
+      <div class="bg bg--paper"></div>
+      <div class="stage split" data-fade>
+        <div class="copy">
+          <h2 id="h-process" class="h3" data-i18n="process.title">From idea to launch</h2>
+          <ol class="names names--steps">
+            <li data-step><button type="button" data-i18n="step.1">Discover</button><div class="fold"><p class="body" data-i18n="step.1.text">Goals, audience and competitors. We agree on what success looks like.</p></div></li>
+            <li data-step><button type="button" data-i18n="step.2">Define</button><div class="fold"><p class="body" data-i18n="step.2.text">Sitemap, user flows and content structure before any pixel.</p></div></li>
+            <li data-step><button type="button" data-i18n="step.3">Design</button><div class="fold"><p class="body" data-i18n="step.3.text">Wireframes, visual direction and a clickable prototype.</p></div></li>
+            <li data-step><button type="button" data-i18n="step.4">Develop</button><div class="fold"><p class="body" data-i18n="step.4.text">Fast, responsive code that matches the design exactly.</p></div></li>
+            <li data-step><button type="button" data-i18n="step.5">Launch</button><div class="fold"><p class="body" data-i18n="step.5.text">Testing, SEO basics, go-live and support after launch.</p></div></li>
+          </ol>
         </div>
-        <div class="orbit" aria-hidden="true">
-          <span class="orbit__line"></span>
-          <span class="orbit__circle" style="--i:0;--s:11%" data-i18n="step.1">Discover</span>
-          <span class="orbit__circle" style="--i:1;--s:16%" data-i18n="step.2">Define</span>
-          <span class="orbit__circle" style="--i:2;--s:22%" data-i18n="step.3">Design</span>
-          <span class="orbit__circle" style="--i:3;--s:27%" data-i18n="step.4">Develop</span>
-          <span class="orbit__circle" style="--i:4;--s:32%" data-i18n="step.5">Launch</span>
-        </div>
-        <!-- "Passage": the step cards come out from behind the Process card as you scroll -->
-        <div class="passage" data-passage>
-          <div class="passage__sticky">
-            <div class="passage__stage">
-              <div class="passage__stack" aria-hidden="true">
-              <div class="passage__panel" style="--i:0"><span data-i18n="process.word">Process</span></div>
-              </div>
-              <ol class="steps" role="list">
-          <li data-reveal><span>01</span><h3 data-i18n="step.1">Discover</h3><p data-i18n="step.1.text">Goals, audience and competitors. We agree on what success looks like.</p></li>
-          <li data-reveal><span>02</span><h3 data-i18n="step.2">Define</h3><p data-i18n="step.2.text">Sitemap, user flows and content structure before any pixel.</p></li>
-          <li data-reveal><span>03</span><h3 data-i18n="step.3">Design</h3><p data-i18n="step.3.text">Wireframes, visual direction and a clickable prototype.</p></li>
-          <li data-reveal><span>04</span><h3 data-i18n="step.4">Develop</h3><p data-i18n="step.4.text">Fast, responsive code that matches the design exactly.</p></li>
-          <li data-reveal><span>05</span><h3 data-i18n="step.5">Launch</h3><p data-i18n="step.5.text">Testing, SEO basics, go-live and support after launch.</p></li>
-        </ol>
-            </div>
-          </div>
-        </div>
+        <div class="slot"></div>
       </div>
     </section>
 
-    <!-- CONTACT CTA -->
-    <section class="cta section" id="contact" aria-labelledby="cta-title" tabindex="-1">
-      <div class="frame cta__inner">
-        <h2 id="cta-title" data-reveal><span data-i18n="cta.title">Let's create something</span>
-          <span class="scribble"><span data-i18n="cta.word">exceptional</span><svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15 C 60 4, 120 22, 175 11 S 260 6, 297 13"/></svg></span>
-        </h2>
-        <p data-reveal data-i18n="cta.text">Available for freelance projects, product design collaboration and UX consulting.</p>
-        <div class="cta__actions" data-reveal>
-          <a class="pill pill--glass-dark" href="https://cal.com/baycode/demo-baycode" data-book aria-haspopup="dialog"><span data-i18n="cta.call">Schedule a call</span></a>
+    <!-- CONTACT -->
+    <section class="scene" id="contact" data-scene="contact" data-tone="dark" aria-labelledby="h-contact">
+      <div class="bg"></div>
+      <div class="stage contact" data-fade>
+        <div class="slot"></div>
+        <div data-step class="contact__copy">
+          <h2 id="h-contact" class="h1"><span data-split data-i18n="cta.title">Let's create something</span> <em data-split data-i18n="cta.word">exceptional</em></h2>
+          <p class="body" data-i18n="cta.text">Available for freelance projects, product design collaboration and UX consulting.</p>
+          <a class="btn btn--green" href="https://cal.com/baycode/demo-baycode" data-book aria-haspopup="dialog" data-i18n="cta.call">Schedule a call</a>
+          <p class="contact__alt"><a class="link" href="https://wa.me/50686259751" target="_blank" rel="noopener">+506 8625 9751</a> <a class="link" href="mailto:baymaxcodingcodex@gmail.com">baymaxcodingcodex@gmail.com</a></p>
         </div>
-        <p class="cta__contact" data-reveal>
-          <a href="https://wa.me/50686259751" target="_blank" rel="noopener">+506 8625 9751</a>
-          <span class="cta__sep" aria-hidden="true">|</span>
-          <a href="mailto:baymaxcodingcodex@gmail.com">baymaxcodingcodex@gmail.com</a>
-        </p>
+        <footer class="foot"><span>© 2026 Baycode · Costa Rica</span><a class="link" href="#top" data-i18n="footer.top">Back to top</a></footer>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="frame footer__inner">
-      <a class="wordmark" href="#top" aria-label="Baycode home"><span class="wm-path" aria-hidden="true">~/</span>baycode<span class="wm-cursor" aria-hidden="true"></span></a>
-      <p>© <span data-year>2026</span> Baycode · Costa Rica</p>
-      <a class="footer__top" href="#top"><span data-i18n="footer.top">Back to top</span> <span aria-hidden="true">↑</span></a>
-    </div>
-  </footer>
   <dialog class="book" data-book-dialog aria-labelledby="book-title">
     <button type="button" class="book__close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <div class="book__panel" data-lenis-prevent></div>
